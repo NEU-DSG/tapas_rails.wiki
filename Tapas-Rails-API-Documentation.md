@@ -1,6 +1,6 @@
 # The API
 
-**NB:** The previous implementation of the Drupal site had hook behavior complex enough to make figuring out whether a given request to the repository ought to hit the update endpoint or the creation update functionally impossible.  This necessitated a migration to these annoyingly named upsert endpoints.  While it is unlikely that the rebuild will be as tangled, in the name of conservatism I'm sticking with the upsert thing until it's proven needless.
+**NB:** The previous implementation of the Drupal site had hook behavior complex enough to make figuring out whether a given request to the repository ought to hit the update endpoint or the creation update functionally impossible.  This necessitated a migration to these annoyingly named upsert endpoints.  While it is unlikely that the rebuild will be as tangled, in the name of caution I'm sticking with the upsert thing until it's proven needless.
 
 ### POST https://localhost:3000/files/upsert
 
