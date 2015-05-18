@@ -10,7 +10,7 @@ The JSON object that this endpoint expects has the following fields:
 
 * **email** : The email address associated with your API token.  This is for authentication and has nothing to do with your record.
 * **token** : Your API token.  Since there is one (1) user who should have one of these for quite a while, swing by my cubicle and ask me about getting this.  This is for authentication and has nothing to do with your record.
-* **did** : The **d**rupal **id** of this TEI record in the Drupal database.  This cannot be updated after creation.
+* **did** : The **D**rupal **id** of this TEI record in the Drupal database.  This cannot be updated after creation.
 * **collection_did** : The unique ID of the Collection object in Drupal that this record belongs to.  Update this by passing in a new collection key, which will move the TEI object.
 * **mods** : A complete MODS record text blob.  To update this, pass in another complete MODS record, which will fully replace the previous one.
 * **file** : The actual TEI record to be ingested.  To update this, pass in a new TEI file that will completely replace the previous one.
@@ -29,7 +29,7 @@ The JSON object that this endpoint expects is:
 
 * **email** : Authenticating user's email. 
 * **token** : Authenticating user's API token. 
-* **did** : The Drupal id of this collection in the Drupal database.  
+* **did** : The **D**rupal **id** of this collection in the Drupal database.  
 * **project_did** : The Drupal id of this collection's parent project in the Drupal database.
 * **depositor** : The unique ID of the user who created this collection in Drupal. 
 * **access** : The access level of this object in Drupal.  May be either 'public' or 'private.'
