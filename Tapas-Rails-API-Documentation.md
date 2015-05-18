@@ -2,7 +2,7 @@
 
 ### POST https://localhost:3000/files/upsert
 
-This endpoint handles both create and update of TEI file objects within TAPAS collections, which may be either an actual TEI record content or supporting *ography content.  The previous Drupal implementation of the site had a fairly tangled set of hook triggers that made it impossible to tell whether something was being created or updated.  Once we are definitively certain that this won't happen again we can think about turning these /upsert endpoints into proper create and update ones.  
+This endpoint handles both create and update of TEI file objects within TAPAS collections, which may be either an actual TEI record content or supporting *ography content.  The previous Drupal implementation of the site had a fairly tangled set of hook triggers that made it impossible to tell whether something was being created or updated.  Once we are definitively certain that this won't happen again we can think about turning these /upsert endpoints into the appropriate create and update ones.  
 
 When **creating** an object (that is to say, when the repository can find no object with the ID specified in the 'key' field), all fields besides the support_files field are required.  When updating a record, the only required fields are authentication stuff and the key of the record to be updated.  Changes will from there only be applied to fields that are specified.  
 
@@ -10,8 +10,8 @@ The JSON object that this endpoint expects has the following fields:
 
 * **email** : The email address associated with your API token.  This is for authentication and has nothing to do with your record.
 * **token** : Your API token.  Since there is one (1) user who should have one of these for quite a while, swing by my cubicle and ask me about getting this.  This is for authentication and has nothing to do with your record.
-* **key** : The unique ID of this TEI record in the Drupal database.  This cannot be updated after creation.
-* **collection_key** : The unique ID of the Collection object in Drupal that this record belongs to.  Update this by passing in a new collection key, which will move the TEI object.
+* **did** : The **d**rupal **id** of this TEI record in the Drupal database.  This cannot be updated after creation.
+* **collection_did** : The unique ID of the Collection object in Drupal that this record belongs to.  Update this by passing in a new collection key, which will move the TEI object.
 * **mods** : A complete MODS record text blob.  To update this, pass in another complete MODS record, which will fully replace the previous one.
 * **file** : The actual TEI record to be ingested.  To update this, pass in a new TEI file that will completely replace the previous one.
 * **depositor** : The unique ID of the user who deposited this item in Drupal.  To update this, pass in a new ID which will overwrite the previous one.
@@ -19,9 +19,22 @@ The JSON object that this endpoint expects has the following fields:
 * **access** : The access rights of the object in Drupal.  May be 'public' or 'private.'  Update this by  passing in a new level.
 * **file_type** : The sort of file that this object is.  May be 'tei_content' or 'ography.'  This cannot be updated after creation.
 
-### POST https://localhost:3000/collections
+### POST https://localhost:3000/collections/upsert
 
-TODO
+This endpoint handles both creation and update of TAPAS collection level objects.  All TAPAS collection objects are expected to belong to a TAPAS project, stored as a community in the repository.
+
+When a collection is created, which the endpoint reasons is happening when no item with the given did exists in the repository, all fields are required.  Updates require auth information and a did and any fields that should change.  Fields behave as specified in the /files/upsert documentation unless otherwise specified.  
+
+The JSON object that this endpoint expects is: 
+
+* **email** : Authenticating user's email. 
+* **token** : Authenticating user's API token. 
+* **did** : The Drupal id of this collection in the Drupal database.  
+* **project_did** : The Drupal id of this collection's parent project in the Drupal database.
+* **depositor** : The unique ID of the user who deposited this object in Drupal. 
+* **access** : The access level of this object in Drupal.  May be either 'public' or 'private.'
+* **title** : The title of this collection. 
+* **description** : A description of this collection.
 
 ### POST https://localhost:3000/communities
 
