@@ -23,7 +23,7 @@ The JSON object that this endpoint expects has the following fields:
 
 This endpoint handles both creation and update of TAPAS collection level objects.  All TAPAS collection objects are expected to belong to a TAPAS project, stored as a community in the repository.
 
-When a collection is created, which the endpoint reasons is happening when no item with the given did exists in the repository, all fields are required.  Updates require auth information and a did and any fields that should change.  Fields behave as specified in the /files/upsert documentation unless otherwise specified.  
+All fields are required on create of a collection.  No fields (besides auth info and a did, obviously) are required for an update.  Updates will be selectively applied to the fields provided.  Fields behave as specified in the files/upsert documentation unless specified otherwise.
 
 The JSON object that this endpoint expects is: 
 
@@ -31,11 +31,24 @@ The JSON object that this endpoint expects is:
 * **token** : Authenticating user's API token. 
 * **did** : The Drupal id of this collection in the Drupal database.  
 * **project_did** : The Drupal id of this collection's parent project in the Drupal database.
-* **depositor** : The unique ID of the user who deposited this object in Drupal. 
+* **depositor** : The unique ID of the user who created this collection in Drupal. 
 * **access** : The access level of this object in Drupal.  May be either 'public' or 'private.'
 * **title** : The title of this collection. 
 * **description** : A description of this collection.
 
-### POST https://localhost:3000/communities
+### POST https://localhost:3000/communities/upsert
 
-TODO
+This endpoint handles both creation and update of TAPAS project-level objects.  Unlike files and collections, communities/projects do not specify a parent.  They are automatically assigned to the root TAPAS Project object, which is system generated. 
+
+All fields are required on create of a project.  No fields (besides auth info and a did, obviously) are required for an update.  Updates will be selectively applied to the fields provided.  Fields behave as specified in the files/upsert documentation unless specified otherwise.
+
+The JSON object that this endpoint expects is: 
+
+* **email** : Authenticating user's email.
+* **token** : Authenticating user's API token. 
+* **did** : The **D**rupal **id** of this project in the Drupal database. 
+* **members** : An array containing the user id's of all people associated with this project in the Drupal database.  To update this, pass a new array which will completely overwrite the previous membership.
+* **depositor** : The unique ID of the user who created this project in Drupal. 
+* **access** : The access level of this object in Drupal.  May be 'public' or 'private.' 
+* **title** : The title of this project in Drupal. 
+* **description** : The description of this project in Drupal. 
