@@ -1,15 +1,17 @@
 # The API
 
+**NB:** The previous implementation of the Drupal site had hook behavior complex enough to make figuring out whether a given request to the repository ought to hit the update endpoint or the creation update functionally impossible.  This necessitated a migration to these annoyingly named upsert endpoints.  While it is unlikely that the rebuild will be as tangled, in the name of conservatism I'm sticking with the upsert thing until it's proven needless.
+
 ### POST https://localhost:3000/files/upsert
 
-This endpoint handles both create and update of TEI file objects within TAPAS collections, which may be either an actual TEI record content or supporting *ography content.  The previous Drupal implementation of the site had a fairly tangled set of hook triggers that made it impossible to tell whether something was being created or updated.  Once we are definitively certain that this won't happen again we can think about turning these /upsert endpoints into the appropriate create and update ones.  
+This endpoint handles creation and update of TEI file objects.  These may be either TEI files or supporting *ography content. 
 
-When **creating** an object (that is to say, when the repository can find no object with the ID specified in the 'key' field), all fields besides the support_files field are required.  When updating a record, the only required fields are authentication stuff and the key of the record to be updated.  Changes will from there only be applied to fields that are specified.  
+When posting with a did that does not yet exist in the repository, all fields besides support_files are required.  When updating a record, only auth info and a did are required.  Changes on update will only be applied to fields that are specified.  
 
 The http fields that this endpoint expects are: 
 
 * **email** : The email address associated with your API token.  This is for authentication and has nothing to do with your record.
-* **token** : Your API token.  Since there is one (1) user who should have one of these for quite a while, swing by my cubicle and ask me about getting this.  This is for authentication and has nothing to do with your record.
+* **token** : Your API token.  Since there is one user who should have one of these for quite a while, swing by my cubicle and ask me about getting this.  This is for authentication and has nothing to do with your record.
 * **did** : The **D**rupal **id** of this TEI record in the Drupal database.  This cannot be updated after creation.
 * **collection_did** : The unique ID of the Collection object in Drupal that this record belongs to.  Update this by passing in a new collection key, which will move the TEI object.
 * **mods** : A complete MODS record text blob.  To update this, pass in another complete MODS record, which will fully replace the previous one.
@@ -21,7 +23,7 @@ The http fields that this endpoint expects are:
 
 ### DELETE https://localhost:3000/files/:did 
 
-This endpoint deletes from the repository the TEI content object/ography with the given did.  This is final and irreversible. 
+This endpoint deletes the TEI record/ography with the given did.  This is final and irreversible. 
 
 The http fields that this endpoint expects are: 
 * **email** : The authenticating user's email. 
