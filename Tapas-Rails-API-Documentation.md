@@ -19,6 +19,14 @@ The http fields that this endpoint expects are:
 * **access** : The access rights of the object in Drupal.  May be 'public' or 'private.'  Update this by  passing in a new level.
 * **file_type** : The sort of file that this object is.  May be 'tei_content' or 'ography.'  This cannot be updated after creation.
 
+### DELETE https://localhost:3000/files/:did 
+
+This endpoint deletes from the repository the TEI content object/ography with the given did.  This is final and irreversible. 
+
+The http fields that this endpoint expects are: 
+* **email** : The authenticating user's email. 
+* **token** : The authenticating user's API token. 
+
 ### POST https://localhost:3000/collections/upsert
 
 This endpoint handles both creation and update of TAPAS collection level objects.  All TAPAS collection objects are expected to belong to a TAPAS project, stored as a community in the repository.
@@ -36,6 +44,14 @@ The http fields that this endpoint expects are:
 * **title** : The title of this collection. 
 * **description** : A description of this collection.
 
+### DELETE https://localhost:3000/collections/:did 
+
+This endpoint deletes from the repository the collection with the given did.  This is final and irreversible. 
+
+The http fields that this endpoint expects are: 
+* **email** : The authenticating user's email. 
+* **token** : The authenticating user's API token.
+
 ### POST https://localhost:3000/communities/upsert
 
 This endpoint handles both creation and update of TAPAS project-level objects.  Unlike files and collections, communities/projects do not specify a parent.  They are automatically assigned to the root TAPAS Project object, which is system generated. 
@@ -52,3 +68,11 @@ The http fields that this endpoint expects are:
 * **access** : The access level of this object in Drupal.  May be 'public' or 'private.' 
 * **title** : The title of this project in Drupal. 
 * **description** : The description of this project in Drupal. 
+
+### DELETE https://localhost:3000/communities/:did 
+
+This endpoint deletes from the repository the project with the given did.  This is final and irreversible. 
+
+The http fields that this endpoint expects are: 
+* **email** : The authenticating user's email. 
+* **token** : The authenticating user's API token.
