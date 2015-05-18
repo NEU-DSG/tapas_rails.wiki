@@ -6,7 +6,7 @@ This endpoint handles both create and update of TEI file objects within TAPAS co
 
 When **creating** an object (that is to say, when the repository can find no object with the ID specified in the 'key' field), all fields besides the support_files field are required.  When updating a record, the only required fields are authentication stuff and the key of the record to be updated.  Changes will from there only be applied to fields that are specified.  
 
-The JSON object that this endpoint expects has the following fields:
+The http fields that this endpoint expects are: 
 
 * **email** : The email address associated with your API token.  This is for authentication and has nothing to do with your record.
 * **token** : Your API token.  Since there is one (1) user who should have one of these for quite a while, swing by my cubicle and ask me about getting this.  This is for authentication and has nothing to do with your record.
@@ -25,7 +25,7 @@ This endpoint handles both creation and update of TAPAS collection level objects
 
 All fields are required on create of a collection.  No fields (besides auth info and a did, obviously) are required for an update.  Updates will be selectively applied to the fields provided.  Fields behave as specified in the files/upsert documentation unless specified otherwise.
 
-The JSON object that this endpoint expects is: 
+The http fields that this endpoint expects are: 
 
 * **email** : Authenticating user's email. 
 * **token** : Authenticating user's API token. 
@@ -42,7 +42,7 @@ This endpoint handles both creation and update of TAPAS project-level objects.  
 
 All fields are required on create of a project.  No fields (besides auth info and a did, obviously) are required for an update.  Updates will be selectively applied to the fields provided.  Fields behave as specified in the files/upsert documentation unless specified otherwise.
 
-The JSON object that this endpoint expects is: 
+The http fields that this endpoint expects are: 
 
 * **email** : Authenticating user's email.
 * **token** : Authenticating user's API token. 
