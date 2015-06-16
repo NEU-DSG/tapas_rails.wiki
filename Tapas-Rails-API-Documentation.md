@@ -17,19 +17,19 @@ The http fields that this endpoint expects are:
 * **files** : A .zip file containing all of the files associated with this TEI record.  This file is expected to have the following directory structure: 
 ```
 .
-|-- mods.xml (The MODS metadata associated with this record) 
-|-- tfc.xml (The Tapas Friendly Copy version of this TEI record) 
+|-- mods.xml (The MODS metadata for this record - must be named 'mods.xml') 
+|-- tfc.xml (The Tapas Friendly Copy version of this TEI record - must be named 'tfc.xml') 
 |-- tei 
-    |-- tei.xml 
-|-- tfc 
-    |-- tfc.xml 
+    |-- tei.xml (The literal TEI file for this record.  Can have any filename) 
 |-- teibp 
-    |-- teibp.xml 
+    |-- teibp.html (The TEI Boilerplate rendition of this TEI record.  Can have any filename)
+|-- tapas_generic 
+    |-- tapas_generic.html (The TAPAS generic rendition of this TEI record.  Can have any filename)
 |-- support_files 
-    |-- support_file_one.jpg
-    |-- support_file_two.png 
+    |-- support_file_one.jpg (PNG or JPEG page images associated with this core record) 
+    |-- support_file_two.png
+    |-- and etc. 
 ```
-
 * **depositor** : The unique ID of the user who deposited this item in Drupal.  To update this, pass in a new ID which will overwrite the previous one.
 * **access** : The access rights of the object in Drupal.  May be 'public' or 'private.'  Update this by  passing in a new level.
 * **file_type** : The sort of file that this object is.  May be 'tei_content' or 'ography.'  This cannot be updated after creation.
