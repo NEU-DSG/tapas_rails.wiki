@@ -14,10 +14,23 @@ The http fields that this endpoint expects are:
 * **token** : Your API token.  Since there is one user who should have one of these for quite a while, swing by my cubicle and ask me about getting this.  This is for authentication and has nothing to do with your record.
 * **did** : The **D**rupal **id** of this TEI record in the Drupal database.  This cannot be updated after creation.
 * **collection_did** : The unique ID of the Collection object in Drupal that this record belongs to.  Update this by passing in a new collection key, which will move the TEI object.
-* **mods** : A complete MODS record text blob.  To update this, pass in another complete MODS record, which will fully replace the previous one.
-* **file** : The actual TEI record to be ingested.  To update this, pass in a new TEI file that will completely replace the previous one.
+* **files** : A .zip file containing all of the files associated with this TEI record.  This file is expected to have the following directory structure: 
+```
+.
+|-- mods.xml (The MODS metadata associated with this record) 
+|-- tfc.xml (The Tapas Friendly Copy version of this TEI record) 
+|-- tei 
+    |-- tei.xml 
+|-- tfc 
+    |-- tfc.xml 
+|-- teibp 
+    |-- teibp.xml 
+|-- support_files 
+    |-- support_file_one.jpg
+    |-- support_file_two.png 
+```
+
 * **depositor** : The unique ID of the user who deposited this item in Drupal.  To update this, pass in a new ID which will overwrite the previous one.
-* **support_files** : A zip file containing all of the page images associated with this file.  These will be unzipped and stored as auxiliary content objects with the TEI core record.  To update this pass in a new zip file with the desired new set of images, which will overwrite the previous image set.
 * **access** : The access rights of the object in Drupal.  May be 'public' or 'private.'  Update this by  passing in a new level.
 * **file_type** : The sort of file that this object is.  May be 'tei_content' or 'ography.'  This cannot be updated after creation.
 
