@@ -29,10 +29,6 @@ The http fields that this endpoint expects are:
 
 This endpoint deletes the TEI record/ography with the given did.  This is final and irreversible. 
 
-The http fields that this endpoint expects are: 
-* **email** : The authenticating user's email. 
-* **token** : The authenticating user's API token. 
-
 ### POST https://localhost:3000/collections/upsert
 
 This endpoint handles both creation and update of TAPAS collection level objects.  All TAPAS collection objects are expected to belong to a TAPAS project, stored as a community in the repository.
@@ -50,8 +46,6 @@ The http fields that this endpoint expects are:
 ### DELETE https://localhost:3000/collections/:did 
 
 This endpoint deletes from the repository the collection with the given did.  This is final and irreversible. 
-
-The http fields that this endpoint expects are: 
 
 ### POST https://localhost:3000/communities/upsert
 
