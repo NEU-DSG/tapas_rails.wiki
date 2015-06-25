@@ -9,9 +9,6 @@ This endpoint handles creation and update of TEI file objects.  These may be eit
 When posting with a did that does not yet exist in the repository, all fields besides support_files are required.  When updating a record, only auth info and a did are required.  Changes on update will only be applied to fields that are specified.  
 
 The http fields that this endpoint expects are: 
-
-* **email** : The email address associated with your API token.  This is for authentication and has nothing to do with your record.
-* **token** : Your API token.  Since there is one user who should have one of these for quite a while, swing by my cubicle and ask me about getting this.  This is for authentication and has nothing to do with your record.
 * **did** : The **D**rupal **id** of this TEI record in the Drupal database.  This cannot be updated after creation.
 * **collection_did** : The unique ID of the Collection object in Drupal that this record belongs to.  Update this by passing in a new collection key, which will move the TEI object.
 * **files** : A .zip file containing all of the files associated with this TEI record.  This file is expected to have the following directory structure: 
@@ -43,9 +40,6 @@ This endpoint handles both creation and update of TAPAS collection level objects
 All fields are required on create of a collection.  No fields (besides auth info and a did, obviously) are required for an update.  Updates will be selectively applied to the fields provided.  Fields behave as specified in the files/upsert documentation unless specified otherwise.
 
 The http fields that this endpoint expects are: 
-
-* **email** : Authenticating user's email. 
-* **token** : Authenticating user's API token. 
 * **did** : The **D**rupal **id** of this collection in the Drupal database.  
 * **project_did** : The Drupal id of this collection's parent project in the Drupal database.
 * **depositor** : The unique ID of the user who created this collection in Drupal. 
@@ -58,8 +52,6 @@ The http fields that this endpoint expects are:
 This endpoint deletes from the repository the collection with the given did.  This is final and irreversible. 
 
 The http fields that this endpoint expects are: 
-* **email** : The authenticating user's email. 
-* **token** : The authenticating user's API token.
 
 ### POST https://localhost:3000/communities/upsert
 
@@ -68,9 +60,7 @@ This endpoint handles both creation and update of TAPAS project-level objects.  
 All fields are required on create of a project.  No fields (besides auth info and a did, obviously) are required for an update.  Updates will be selectively applied to the fields provided.  Fields behave as specified in the files/upsert documentation unless specified otherwise.
 
 The http fields that this endpoint expects are: 
-
-* **email** : Authenticating user's email.
-* **token** : Authenticating user's API token. 
+ 
 * **did** : The **D**rupal **id** of this project in the Drupal database. 
 * **members** : An array containing the user id's of all people associated with this project in the Drupal database.  To update this, pass a new array which will completely overwrite the previous membership.
 * **depositor** : The unique ID of the user who created this project in Drupal. 
@@ -80,8 +70,4 @@ The http fields that this endpoint expects are:
 
 ### DELETE https://localhost:3000/communities/:did 
 
-This endpoint deletes from the repository the project with the given did.  This is final and irreversible. 
-
-The http fields that this endpoint expects are: 
-* **email** : The authenticating user's email. 
-* **token** : The authenticating user's API token.
+This endpoint deletes from the repository the project with the given did.  This is final and irreversible.  
