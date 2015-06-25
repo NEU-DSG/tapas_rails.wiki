@@ -16,15 +16,9 @@ The http fields that this endpoint expects are:
 * **collection_did** : The unique ID of the Collection object in Drupal that this record belongs to.  Update this by passing in a new collection key, which will move the TEI object.
 * **files** : A .zip file containing all of the files associated with this TEI record.  This file is expected to have the following directory structure: 
 ```
-.
-|-- mods.xml (The MODS metadata for this record - must be named 'mods.xml') 
-|-- tfc.xml (The Tapas Friendly Copy version of this TEI record - must be named 'tfc.xml') 
+. 
 |-- tei 
     |-- tei.xml (The literal TEI file for this record.  Can have any filename) 
-|-- teibp 
-    |-- teibp.html (The TEI Boilerplate rendition of this TEI record.  Can have any filename)
-|-- tapas_generic 
-    |-- tapas_generic.html (The TAPAS generic rendition of this TEI record.  Can have any filename)
 |-- support_files 
     |-- support_file_one.jpg (PNG or JPEG page images associated with this core record) 
     |-- support_file_two.png
