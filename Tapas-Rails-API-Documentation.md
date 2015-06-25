@@ -2,6 +2,22 @@
 
 **NB:** The previous implementation of the Drupal site had hook behavior complex enough to make figuring out whether a given request to the repository ought to hit the update endpoint or the creation update functionally impossible.  This necessitated a migration to these annoyingly named upsert endpoints.  While it is unlikely that the rebuild will be as tangled, in the name of caution I'm sticking with the upsert thing until it's proven needless.
 
+### Authentication Stuff
+
+Let me figure out this for real and then get back to everyone.
+
+### GET https://localhost:3000/files/:did/tei
+
+This endpoint serves back the original, unmodified TEI document that a user uploaded.  
+
+### GET https://localhost:3000/files/:did/teibp 
+
+This endpoint serves back the TEI Boilerplate [(more about it here)](http://dcl.ils.indiana.edu/teibp/) rendition of the TEI record @ :did. 
+
+### GET https://localhost:3000/files/:did/tapas_generic 
+
+This endpoint serves back the TAPAS Generic rendition of the TEI record @ :did.  
+
 ### POST https://localhost:3000/files/upsert
 
 This endpoint handles creation and update of TEI file objects.  These may be either TEI files or supporting *ography content. 
