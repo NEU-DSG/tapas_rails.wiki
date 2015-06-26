@@ -27,16 +27,8 @@ When posting with a did that does not yet exist in the repository, all fields be
 The http fields that this endpoint expects are: 
 * **did** : The **D**rupal **id** of this TEI record in the Drupal database.  This cannot be updated after creation.
 * **collection_did** : The unique ID of the Collection object in Drupal that this record belongs to.  Update this by passing in a new collection key, which will move the TEI object.
-* **files** : A .zip file containing all of the files associated with this TEI record.  This file is expected to have the following directory structure: 
-```
-. 
-|-- tei 
-    |-- tei.xml (The literal TEI file for this record.  Can have any filename) 
-|-- support_files 
-    |-- support_file_one.jpg (PNG or JPEG page images associated with this core record) 
-    |-- support_file_two.png
-    |-- and etc. 
-```
+* **tei** : The literal TEI file associated with this record.
+* **support_files** : A .zip file containing all of the files associated with this TEI record.  When support file updates are required, _every_ support file still attached to this TEI record must be sent in this zip; preexisting support type files are purged before adding new ones.  
 * **depositor** : The unique ID of the user who deposited this item in Drupal.  To update this, pass in a new ID which will overwrite the previous one.
 * **access** : The access rights of the object in Drupal.  May be 'public' or 'private.'  Update this by  passing in a new level.
 * **file_type** : The sort of file that this object is.  May be 'tei_content' or 'ography.'  This cannot be updated after creation.
