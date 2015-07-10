@@ -54,3 +54,9 @@ The http fields that this endpoint expects are:
 ### DELETE https://localhost:3000/files/:did 
 
 This endpoint deletes the TEI record/ography with the given did.  This is final and irreversible. 
+
+### POST https://localhost:3000/files/:did/metadata 
+
+This endpoint handles user-finalized metadata submitted during step 2 of TEI File upload.  It requires that a CoreFile exist at :did before it is invoked.  Note that metadata submitted this way completely overrides any existing metadata that may be stored in eXist/Hydra for a given record.
+
+This endpoint has no required params, as it merely forwards the form in the request body on to eXist for translation into a MODS record, which is passed back to Hydra.  To overwrite existing metadata for a given TEI record, post to this endpoint again.
