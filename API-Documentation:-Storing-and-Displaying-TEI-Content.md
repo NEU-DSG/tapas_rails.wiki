@@ -2,6 +2,7 @@
 When any of these endpoints return a 400, they also return a JSON response listing the errors encountered like so: 
 ````json
 { 'errors' : ['error_1' , 'error_2', 'error_3', 'etc.'] }
+````
 
 ### GET https://localhost:3000/files/:did/tei
 
