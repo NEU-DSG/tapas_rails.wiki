@@ -1,6 +1,6 @@
 # The API
 
-**NB:** The previous implementation of the Drupal site had hook behavior complex enough to make figuring out whether a given request to the repository ought to hit the update endpoint or the creation update functionally impossible.  This necessitated a migration to these annoyingly named upsert endpoints.  While it is unlikely that the rebuild will be as tangled, in the name of caution I'm sticking with the upsert thing until it's proven needless.
+**NB:** The previous implementation of the Drupal site had hook behavior complex enough to make figuring out whether a given request to the repository ought to hit the update endpoint or the creation update functionally impossible.  This necessitated a migration to these annoyingly named upsert endpoints.  While it's unlikely the rebuild will have as many problems we're sticking with these until we're sure. 
 
 ### Authentication Stuff
 
@@ -18,34 +18,62 @@ This endpoint serves back the TEI Boilerplate [(more about it here)](http://dcl.
 
 This endpoint serves back the TAPAS Generic rendition of the TEI record @ :did.  
 
-### POST https://localhost:3000/files/upsert
+### POST https://localhost:3000/files/:did/
 
-This endpoint handles creation and update of TEI file objects.  These may be either TEI files or supporting *ography content. 
+This endpoint handles creation and update of TEI File objects, which can currently be project level support content (*ographies and .odd files) or TEI content documents associated with various collections.  
 
-When posting with a did that does not yet exist in the repository, all fields besides support_files are required.  When updating a record, only auth info and a did are required.  Changes on update will only be applied to fields that are specified.  
+#### When creating a project level TEI support file: 
+You must specify the correct **file_type** and a **project_did**.  The **collection_dids** param is ignored when a **file_type** other than "tei_content" is specified.  
+
+Required fields are **tei**, **depositor**, **file_type**, and **project_did**.  
+
+This returns a 202 status code on success and a 400 if the request is invalid with the following format: 
+````json
+{ "errors": ["error_1", "error_2", "error_3"] }  
+````
+
+#### When creating a collection level TEI content file: 
+You must specify **file_type** as "tei_content" and specify the **collection_dids** param.  The **project_did** param will be ignored for requests where **file_type** equals "tei_content." 
+
+Required fields are **tei**, **depositor**, **file_type**, and **collection_dids** 
+
+On success, this returns a 202 and a MODS metadata record like so:
+```json 
+{ "mods" : "<mods>Record...</mods>" }
+````
+
+On failure, this returns a 400 and an array of errors as specified above. 
+
+#### When updating a project level TEI support file: 
+No params are required.  You may not update the **file_type**, **project_did**, or **depositor**.  Only a new **tei** param can be passed.
+
+This returns a 202 on success and a new MODS metadata record like so: 
+````json 
+{ "mods" : "<mods>Record</mods?" } 
+````
+
+#### When updating a collection level TEI content file: 
+No params are required.  You may only pass updated **tei** or an updated .zip of **support_files**. 
 
 The http fields that this endpoint expects are: 
-* **did** : The **D**rupal **id** of this TEI record in the Drupal database.  This cannot be updated after creation.
-* **collection_did** : The unique ID of the Collection object in Drupal that this record belongs to.  Update this by passing in a new collection key, which will move the TEI object.
-* **tei** : The literal TEI file associated with this record.
-* **support_files** : A .zip file containing all of the files associated with this TEI record.  When support file updates are required, _every_ support file still attached to this TEI record must be sent in this zip; preexisting support type files are purged before adding new ones.  
+* **collection_dids** : An array of Drupal IDs that this CoreFile should be associated with.  To update this, pass in a new array that will entirely replace the previous collection relationships.  
+* **tei** : The literal TEI file associated with this record.  Derivatives will be generated for this file.
+* **support_files** : A .zip file containing all of the files associated with this TEI record.  When support file updates are required, _every_ support file still attached to this TEI record must be sent in this zip; preexisting support type files are purged before adding new ones.  Currently the __only__ supported files are page images. 
 * **depositor** : The unique ID of the user who deposited this item in Drupal.  To update this, pass in a new ID which will overwrite the previous one.
-* **access** : The access rights of the object in Drupal.  May be 'public' or 'private.'  Update this by  passing in a new level.
 * **file_type** : The sort of file that this object is.  May be 'tei_content' or 'ography.'  This cannot be updated after creation.
 
 ### DELETE https://localhost:3000/files/:did 
 
 This endpoint deletes the TEI record/ography with the given did.  This is final and irreversible. 
 
-### POST https://localhost:3000/collections/upsert
+### POST https://localhost:3000/collections/:did
 
 This endpoint handles both creation and update of TAPAS collection level objects.  All TAPAS collection objects are expected to belong to a TAPAS project, stored as a community in the repository.
 
 All fields are required on create of a collection.  No fields (besides auth info and a did, obviously) are required for an update.  Updates will be selectively applied to the fields provided.  Fields behave as specified in the files/upsert documentation unless specified otherwise.
 
 The http fields that this endpoint expects are: 
-* **did** : The **D**rupal **id** of this collection in the Drupal database.  
-* **project_did** : The Drupal id of this collection's parent project in the Drupal database.
+* **project_did** : The Drupal id of this collection's parent project in the Drupal database.  If specified on collection update, this field will be ignored. 
 * **depositor** : The unique ID of the user who created this collection in Drupal. 
 * **access** : The access level of this object in Drupal.  May be either 'public' or 'private.'
 * **title** : The title of this collection. 
@@ -55,7 +83,7 @@ The http fields that this endpoint expects are:
 
 This endpoint deletes from the repository the collection with the given did.  This is final and irreversible. 
 
-### POST https://localhost:3000/communities/upsert
+### POST https://localhost:3000/communities/:did
 
 This endpoint handles both creation and update of TAPAS project-level objects.  Unlike files and collections, communities/projects do not specify a parent.  They are automatically assigned to the root TAPAS Project object, which is system generated. 
 
