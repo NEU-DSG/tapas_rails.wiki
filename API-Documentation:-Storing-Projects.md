@@ -2,11 +2,12 @@
 
 This endpoint handles both creation and update of TAPAS project-level objects.  Unlike files and collections, communities/projects do not specify a parent.  They are automatically assigned to the root TAPAS Project object, which is system generated. 
 
-All fields are required on create of a project.  No fields (besides auth info and a did, obviously) are required for an update.  Updates will be selectively applied to the fields provided.  Fields behave as specified in the files/upsert documentation unless specified otherwise.
+All fields are required on create of a project.  
+
+No fields are required for an update and updates will be selectively applied to the fields provided.  The only field that cannot be updated on a preexisting Community is **depositor**.   
 
 The http fields that this endpoint expects are: 
- 
-* **did** : The **D**rupal **id** of this project in the Drupal database. 
+
 * **members** : An array containing the user id's of all people associated with this project in the Drupal database.  To update this, pass a new array which will completely overwrite the previous membership.
 * **depositor** : The unique ID of the user who created this project in Drupal. 
 * **access** : The access level of this object in Drupal.  May be 'public' or 'private.' 
