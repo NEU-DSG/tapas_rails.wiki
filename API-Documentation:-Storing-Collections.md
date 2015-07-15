@@ -2,10 +2,10 @@
 
 This endpoint handles both creation and update of TAPAS collection level objects.  All TAPAS collection objects are expected to belong to a TAPAS project, stored as a community in the repository.
 
-All fields are required on create of a collection.  No fields (besides auth info and a did, obviously) are required for an update.  Updates will be selectively applied to the fields provided.  Fields behave as specified in the files/upsert documentation unless specified otherwise.
+All fields are required on create of a collection.  The only fields that may be changed during an update are **access**, **title**, and **description**.  Fields provided beyond these will be ignored.
 
 The http fields that this endpoint expects are: 
-* **project_did** : The Drupal id of this collection's parent project in the Drupal database.  If specified on collection update, this field will be ignored. 
+* **project_did** : The Drupal id of this collection's parent project in the Drupal database.
 * **depositor** : The unique ID of the user who created this collection in Drupal. 
 * **access** : The access level of this object in Drupal.  May be either 'public' or 'private.'
 * **title** : The title of this collection. 
