@@ -7,6 +7,7 @@ All fields are required on create of a collection.  The only fields that may be 
 The http fields that this endpoint expects are: 
 * **project_did** : The Drupal id of this collection's parent project in the Drupal database.
 * **depositor** : The unique ID of the user who created this collection in Drupal. 
+* **thumbnail** : An image file that should be used as the thumbnail when displaying this record.
 * **access** : The access level of this object in Drupal.  May be either 'public' or 'private.'
 * **title** : The title of this collection. 
 * **description** : A description of this collection.
