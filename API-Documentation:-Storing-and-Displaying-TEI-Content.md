@@ -18,32 +18,17 @@ This endpoint serves back the TAPAS Generic rendition of this TEI record.
 
 ### POST https://localhost:3000/files/:did/
 
-This endpoint handles creation and update of TEI File objects, which can currently be project level support content (*ographies and .odd files) or TEI content documents associated with various collections.
+This endpoint handles creation of TEI file records within the repository.  Both support files (*ographies, odd_files, etc) and primary content documents should be uploaded through this endpoint.  
 
-#### When creating a project level TEI support file: 
-You must specify the correct **file_type** and a **project_did**.  The **collection_dids** param is ignored when a **file_type** other than "tei_content" is specified.  
+On CREATE of a new TEI document, the following fields are required: **collection_dids**, **tei**, **depositor**, and **file_type**. 
 
-Required fields are **tei**, **depositor**, **file_type**, and **project_did**.  
-
-#### When creating a collection(s) level TEI content file: 
-You must specify **file_type** as "tei_content" and specify the **collection_dids** param.  The **project_did** param will be ignored for requests where **file_type** equals "tei_content." 
-
-Required fields are **tei**, **depositor**, **file_type**, and **collection_dids** 
-
-On success, this returns a 202 and a MODS record as xml in the body of the response.
-
-#### When updating a project level TEI support file: 
-No params are required.  You may not update the **file_type**, **project_did**, or **depositor**.  Only a new **tei** param can be passed.
-
-This has the same return parameters as support file creation.  
-
-#### When updating a collection(s) level TEI content file: 
-No params are required.  You may pass an updated **tei** file, an updated zip of **support_files**, or a new list of **collection_dids**.  
+On UPDATE no fields are required and the following fields are forbidden: **depositor**. 
 
 The http fields that this endpoint expects are: 
-* **collection_dids** : An array of Drupal IDs that this CoreFile should be associated with.  To update this, pass in a new array that will entirely replace the previous collection relationships. 
-* **project_did** : The Drupal ID of the project that this support file belongs to.  Note that passing the collection_dids param and the project_did param at the same time is never valid, and one will be ignored on the basis of the declared file_type.  This cannot be updated after set.  
-* **tei** : The literal TEI file associated with this record.  Derivatives will be generated for this file.
+* **collection_dids** : An array of Drupal IDs that this CoreFile should be associated with.  To update this, pass in a new array that will entirely replace the previous collection relationships.   
+* **tei** : The literal TEI file associated with this record.  Reading interface versions of this file will be generated.
+* **display_author** : A sanitized version of the principle author of this document's name.
+* **display_contributors** : An array listing sanitized contributor names.  
 * **support_files** : A .zip file containing all of the files associated with this TEI record.  When support file updates are required, _every_ support file still attached to this TEI record must be sent in this zip; preexisting support type files are purged before adding new ones.  Currently the __only__ supported files are page images that are embedded in the TEI document and the thumbnail associated with this record.  The expected zip file structure is this: 
 ````
 +--|page_images
@@ -53,18 +38,16 @@ The http fields that this endpoint expects are:
 +--|thumbnail
 +----|thumbnail.jpg (Only one)
 ````
-* **depositor** : The unique ID of the user who deposited this item in Drupal.  To update this, pass in a new ID which will overwrite the previous one.
-* **file_type** : The sort of file that this object is.  May be one of: 
+* **depositor** : The unique ID of the user who deposited this item in Drupal.  This cannot be updated after create.
+* **file_type** : The sort of file that this object is.  May be any arbitrary subset of the following:
     * 'tei_content'
-    * 'ography' 
-    * More content types may be added later. 
+    * 'personography'
+    * 'bibliography' 
+    * 'placeography' 
+    * 'orgography' 
+    * 'odd_file' 
+    * 'otherography'
 
 ### DELETE https://localhost:3000/files/:did 
 
-This endpoint deletes the TEI record/ography with the given did.  This is final and irreversible. 
-
-### POST https://localhost:3000/files/:did/metadata 
-
-This endpoint handles user-finalized metadata submitted during step 2 of TEI File upload.  It requires that a CoreFile exist at :did before it is invoked.  Note that metadata submitted this way completely overrides any existing metadata that may be stored in eXist/Hydra for a given record.
-
-This endpoint has no required params, as it merely forwards the form in the request body on to eXist for translation into a MODS record, which is passed back to Hydra.  To overwrite existing metadata for a given TEI record, post to this endpoint again.
+This endpoint deletes the TEI record/ with the given did.  This is final and irreversible. 
