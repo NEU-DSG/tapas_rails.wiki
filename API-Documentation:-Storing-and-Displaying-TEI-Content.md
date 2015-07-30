@@ -46,7 +46,6 @@ The http fields that this endpoint expects are:
 * **tei** : The literal TEI file associated with this record.  Derivatives will be generated for this file.
 * **support_files** : A .zip file containing all of the files associated with this TEI record.  When support file updates are required, _every_ support file still attached to this TEI record must be sent in this zip; preexisting support type files are purged before adding new ones.  Currently the __only__ supported files are page images that are embedded in the TEI document and the thumbnail associated with this record.  The expected zip file structure is this: 
 ````
-+--
 +--|page_images
 +----|page_image_one.png
 +----|page_image_two.jpg
