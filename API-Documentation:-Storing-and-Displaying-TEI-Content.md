@@ -40,7 +40,6 @@ The http fields that this endpoint expects are:
 ````
 * **depositor** : The unique ID of the user who deposited this item in Drupal.  This cannot be updated after create.
 * **file_types** : The sort of file that this object is.  May be any arbitrary subset of the following:
-    * 'tei_content'
     * 'personography'
     * 'bibliography' 
     * 'placeography' 
