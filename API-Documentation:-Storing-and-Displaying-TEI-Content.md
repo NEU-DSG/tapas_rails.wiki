@@ -44,7 +44,16 @@ The http fields that this endpoint expects are:
 * **collection_dids** : An array of Drupal IDs that this CoreFile should be associated with.  To update this, pass in a new array that will entirely replace the previous collection relationships. 
 * **project_did** : The Drupal ID of the project that this support file belongs to.  Note that passing the collection_dids param and the project_did param at the same time is never valid, and one will be ignored on the basis of the declared file_type.  This cannot be updated after set.  
 * **tei** : The literal TEI file associated with this record.  Derivatives will be generated for this file.
-* **support_files** : A .zip file containing all of the files associated with this TEI record.  When support file updates are required, _every_ support file still attached to this TEI record must be sent in this zip; preexisting support type files are purged before adding new ones.  Currently the __only__ supported files are page images. 
+* **support_files** : A .zip file containing all of the files associated with this TEI record.  When support file updates are required, _every_ support file still attached to this TEI record must be sent in this zip; preexisting support type files are purged before adding new ones.  Currently the __only__ supported files are page images that are embedded in the TEI document and the thumbnail associated with this record.  The expected zip file structure is this: 
+````
++--
++--|page_images
++----|page_image_one.png
++----|page_image_two.jpg
++----|etc (Arbitrarily many supported)
++--|thumbnail
++----|thumbnail.jpg (Only one)
+````
 * **depositor** : The unique ID of the user who deposited this item in Drupal.  To update this, pass in a new ID which will overwrite the previous one.
 * **file_type** : The sort of file that this object is.  May be one of: 
     * 'tei_content'
