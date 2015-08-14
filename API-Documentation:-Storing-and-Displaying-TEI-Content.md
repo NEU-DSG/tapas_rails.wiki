@@ -29,6 +29,7 @@ The http fields that this endpoint expects are:
 * **tei** : The literal TEI file associated with this record.  Reading interface versions of this file will be generated.
 * **display_author** : A sanitized version of the principle author of this document's name.
 * **display_contributors** : An array listing sanitized contributor names.  
+* **display_date** : A date.  For any TEI record there are several dates associated with it that may be considered significant, but for our 1.0 launch we're just asking for a single date that will be used everywhere.  Must be in the ISO-8601 format. 
 * **support_files** : A .zip file containing all of the files associated with this TEI record.  When support file updates are required, _every_ support file still attached to this TEI record must be sent in this zip; preexisting support type files are purged before adding new ones.  Currently the __only__ supported files are page images that are embedded in the TEI document and the thumbnail associated with this record.  The expected zip file structure is this: 
 ````
 +--|page_images
