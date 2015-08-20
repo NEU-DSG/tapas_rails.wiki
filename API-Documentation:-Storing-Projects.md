@@ -1,4 +1,4 @@
-### POST https://localhost:3000/communities/:did
+### POST https://base_url/communities/:did
 
 This endpoint handles both creation and update of TAPAS project-level objects.  Unlike files and collections, communities/projects do not specify a parent.  They are automatically assigned to the root TAPAS Project object, which is system generated. 
 
@@ -15,6 +15,6 @@ The http fields that this endpoint expects are:
 * **title** : The title of this project in Drupal. 
 * **description** : The description of this project in Drupal. 
 
-### DELETE https://localhost:3000/communities/:did 
+### DELETE https://base_url/communities/:did 
 
 This endpoint deletes from the repository the project with the given did.  This is final and irreversible.  
