@@ -4,19 +4,19 @@ When any of these endpoints return a 400, they also return a JSON response listi
 { "errors" : ["error1", "error2", "error3"] } 
 ````
 
-### GET https://localhost:3000/files/:did/tei
+### GET https://base_url/files/:did/tei
 
 This endpoint serves back the original, unmodified TEI document that a user uploaded as a raw XML document.  
 
-### GET https://localhost:3000/files/:did/teibp 
+### GET https://base_url/files/:did/teibp 
 
 This endpoint serves back the TEI Boilerplate [(more about it here)](http://dcl.ils.indiana.edu/teibp/) rendition of this TEI record.  
 
-### GET https://localhost:3000/files/:did/tapas_generic 
+### GET https://base_url/files/:did/tapas_generic 
 
 This endpoint serves back the TAPAS Generic rendition of this TEI record.
 
-### POST https://localhost:3000/files/:did/
+### POST https://base_url/files/:did/
 
 This endpoint handles creation of TEI file records within the repository.  Both support files (*ographies, odd_files, etc) and primary content documents should be uploaded through this endpoint.  
 
@@ -48,6 +48,6 @@ The http fields that this endpoint expects are:
     * 'odd_file' 
     * 'otherography'
 
-### DELETE https://localhost:3000/files/:did 
+### DELETE https://base_url/files/:did 
 
 This endpoint deletes the TEI record/ with the given did.  This is final and irreversible. 
