@@ -2,7 +2,9 @@
 
 **NB:** The previous implementation of the Drupal site had hook behavior complex enough to make figuring out whether a given request to the repository ought to hit the update endpoint or the creation update functionally impossible.  This necessitated a migration to these annoyingly named upsert endpoints.  While it's unlikely the rebuild will have as many problems we're sticking with these until we're sure.
 
-### 
+----
+
+### Rails API Base URLs 
 
 Listed below are the base URLs that you will need to hit to access the rails API.  Note that if you are attempting to access the local development URLs from outside of the Virtual Machine, you will need to edit your /etc/hosts as shown in [these instructions on the Plattr documentation](https://github.com/NEU-DSG-archive/tapas/wiki/Running-tapas,-tapas-rails,-and-eXist-in-the-development-environment#making-rails_apilocalhost-and-drupallocalhost-accessible-on-your-desktop).  
 
