@@ -10,7 +10,7 @@ Listed below are the base URLs that you will need to hit to access the rails API
 
 Note also for the local environment that requests **from the host machine to the VM** may require a port other than 8080 if Vagrant autocorrected a collision when bringing up your box.  Requests from **inside the VM to the Rails API** should always be directed to port 8080, as this is the only port on which the VirtualHost is listening.  
 
-* local development (plattr): http://rails_api.localhost:8080/
+* local development (plattr): rails_api.localhost:8080
 * staging: rails_api.tapasdev.neu.edu 
 
 ### Documentation
