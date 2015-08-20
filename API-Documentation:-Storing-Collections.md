@@ -1,4 +1,4 @@
-### POST https://localhost:3000/collections/:did
+### POST https://base_url/collections/:did
 
 This endpoint handles both creation and update of TAPAS collection level objects.  All TAPAS collection objects are expected to belong to a TAPAS project, stored as a community in the repository.
 
@@ -12,6 +12,6 @@ The http fields that this endpoint expects are:
 * **title** : The title of this collection. 
 * **description** : A description of this collection.
 
-### DELETE https://localhost:3000/collections/:did 
+### DELETE https://base_url/collections/:did 
 
 This endpoint deletes from the repository the collection with the given did.  This is final and irreversible. 
