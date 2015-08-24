@@ -20,7 +20,7 @@ This endpoint serves back the TAPAS Generic rendition of this TEI record.
 
 This endpoint handles creation of TEI file records within the repository.  Both support files (*ographies, odd_files, etc) and primary content documents should be uploaded through this endpoint.  
 
-On CREATE of a new TEI document, the following fields are required: **collection_dids**, **tei**, **depositor**, and **file_type**. 
+On CREATE of a new TEI document, the following fields are required: **collection_dids**, **tei**, **depositor**, and **file_types**. 
 
 On UPDATE no fields are required and the following fields are forbidden: **depositor**. 
 
