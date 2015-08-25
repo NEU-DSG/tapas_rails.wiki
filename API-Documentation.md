@@ -13,6 +13,10 @@ Note also for the local environment that requests **from the host machine to the
 * local development (plattr): rails_api.localhost:8080
 * staging: rails_api.tapasdev.neu.edu 
 
+### Authorization
+
+All requests to the API require that a token be passed in the Authorization header. 
+
 ### Documentation
 
 1. [Storing and Displaying TEI Content](https://github.com/NEU-DSG/tapas_rails/wiki/API-Documentation:-Storing-and-Displaying-TEI-Content)
