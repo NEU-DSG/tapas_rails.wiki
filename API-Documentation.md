@@ -13,7 +13,7 @@ Note also for the local environment that requests **from the host machine to the
 * local development (plattr): rails_api.localhost:8080
 * staging: rails_api.tapasdev.neu.edu 
 
-### Authorization
+### Authentication
 
 Every request to the API requires authentication.  This means that two things need to be the case: 
 
