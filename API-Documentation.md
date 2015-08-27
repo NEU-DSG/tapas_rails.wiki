@@ -15,7 +15,17 @@ Note also for the local environment that requests **from the host machine to the
 
 ### Authorization
 
-All requests to the API require that a token be passed in the Authorization header. 
+Every request to the API requires authentication.  This means that two things need to be the case: 
+
+#### Every Request Must Pass An Authorization Token 
+
+The Authorization header in your request should be set to pass a valid api token associated with a (the) user.  This should look like this (mechanisms for setting this will vary by language/framework): `Authorization: Token token=a47a8e54b11c4de5a4a351734c80a14a`.  Obviously the literal token will be different.
+
+#### An API User Must Actually Exist In the Rails Database
+
+This should be handled locally by the provisioning script and on our servers by the deployment scripts, but if requests are failing to authenticate you should access the Rails console and confirm that the user you are trying to authenticate as exists in the database and has the expected api key.
+
+If it turns out that the user does not exist, you can run the `thor tapas_rails:create_api_user` command from the root of the rails app to create them.  If you are unsure of the api key that the resulting user will have, consult `config/tapas_api.yml` for further information. 
 
 ### Documentation
 
