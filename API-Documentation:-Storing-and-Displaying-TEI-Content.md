@@ -16,6 +16,10 @@ This endpoint serves back the TEI Boilerplate [(more about it here)](http://dcl.
 
 This endpoint serves back the TAPAS Generic rendition of this TEI record.
 
+### GET https://base_url/files/:did/mods
+
+Returns the mods metadata that exists for this TEI record, wrapped up inside a data list (<dl>).
+
 ### POST https://base_url/files/:did/
 
 This endpoint handles creation of TEI file records within the repository.  Both support files (*ographies, odd_files, etc) and primary content documents should be uploaded through this endpoint.  
