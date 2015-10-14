@@ -18,7 +18,7 @@ This endpoint serves back the TAPAS Generic rendition of this TEI record.
 
 ### GET https://base_url/files/:did/mods
 
-Returns the mods metadata that exists for this TEI record, wrapped up inside a data list (<dl>).
+Returns html representing the mods metadata for this TEI record, wrapped up inside a data list.
 
 ### POST https://base_url/files/:did/
 
