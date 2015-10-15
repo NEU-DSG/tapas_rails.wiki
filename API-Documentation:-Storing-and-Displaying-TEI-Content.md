@@ -20,6 +20,23 @@ This endpoint serves back the TAPAS Generic rendition of this TEI record.
 
 Returns html representing the mods metadata for this TEI record, wrapped up inside a data list.
 
+### GET https://base_url/files/:did 
+
+Returns a JSON representation of the requested record, or a 404 if the requested project does not exist. The format of a successful response is as follows:
+
+````json
+{ "message" : 
+    { "collection_dids" : ["did_one", "did_two"], 
+      "tei" : "filename_of_tei_file", 
+      "support_files" : ["page_image_one_filename", "page_image_two_filename"],
+      "depositor" : "depositor_uid", 
+      "access" : "public_or_private" 
+    } 
+} 
+````
+
+Note that this does not currently display any information about the various display_x fields passed in during record creation/update.  Note also that the drupal access of a given record is computed by examining the access levels of all of its collections.
+
 ### POST https://base_url/files/:did/
 
 This endpoint handles creation of TEI file records within the repository.  Both support files (*ographies, odd_files, etc) and primary content documents should be uploaded through this endpoint.  
