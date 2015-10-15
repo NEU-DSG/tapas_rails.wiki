@@ -1,3 +1,19 @@
+### GET https://base_url/communities:did 
+
+Returns a JSON representation of the requested project, or a 404 if the requested project does not exist.  The format of a successful response is as follows: 
+
+````json 
+{ "message" : 
+    { "members" : ["member_one", "member_two"], 
+      "depositor" : "the_depositor", 
+      "access" : "public_or_private", 
+      "thumbnail" : "thumbnail_file_name", 
+      "title" : "project_title", 
+      "description" : "project_description"
+    } 
+} 
+````
+
 ### POST https://base_url/communities/:did
 
 This endpoint handles both creation and update of TAPAS project-level objects.  Unlike files and collections, communities/projects do not specify a parent.  They are automatically assigned to the root TAPAS Project object, which is system generated. 
