@@ -1,3 +1,18 @@
+### GET https://base_url/collections/:did 
+Returns a JSON representation of the requested collection, or a 404 if the requested project does not exist. The format of a successful response is as follows:
+
+````json
+{ "message" : 
+    { "project_did" : "drupal_id_of_parent_project", 
+      "depositor" : "depositor_uid", 
+      "thumbnail" : "thumbnail_filename", 
+      "access" : "public_or_private", 
+      "title" : "collection_title", 
+      "description" : "collection_description" 
+    } 
+}
+````
+
 ### POST https://base_url/collections/:did
 
 This endpoint handles both creation and update of TAPAS collection level objects.  All TAPAS collection objects are expected to belong to a TAPAS project, stored as a community in the repository.
