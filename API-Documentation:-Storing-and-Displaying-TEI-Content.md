@@ -24,7 +24,7 @@ Returns html representing the mods metadata for this TEI record, wrapped up insi
 
 Returns either the status of the record with the specified Drupal ID or a 404 error if no record with that Drupal ID can be found.  Note that invalid API requests sent on record create will cancel the ingest process before any record is created, leading to a Drupal ID that permanently 404s. 
 
-The three possible states for records that are successfully created are 'COMPLETE', 'INPROGRESS', and 'FAILED.'  Records marked complete have been successfully ingested into the repository, and should be available for usage.  Records marked in-progress are currently processing, and access to the object by end users should be limited until the object has been marked complete.  Records marked failed have entered an invalid state that cannot be recovered from without the user resubmitting or, more commonly, manual intervention.  
+The three possible states for records that make it into the repository are 'COMPLETE', 'INPROGRESS', and 'FAILED.'  Records marked complete have been successfully ingested into the repository, and should be available for usage.  Records marked in-progress are currently processing, and access to the object by end users should be limited until the object has been marked complete.  Records marked failed have entered an invalid state that cannot be recovered from without the user resubmitting or, more commonly, manual intervention.  
 
 Records in each different display state return different data about the object, expressed as a JSON object. 
 
@@ -33,7 +33,7 @@ For records that are complete, the following info will be returned:
 { "status" : "COMPLETE", 
   "since" : "ISO8601 UTC time when record was completed", 
   "collection_dids" : ["did1", "did2"], 
-  "tei" : "Filename of the TEI or a blank string if no TEI File exists (indicates that in truth the record failed", 
+  "tei" : "Filename of the TEI Record", 
   "support_files" : ["page_image_one_filename", "page_image_two_filename"], 
   "depositor" : "depositor_uuid", 
   "access" : "public_or_private"
