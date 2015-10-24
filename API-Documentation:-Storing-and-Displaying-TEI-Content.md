@@ -37,19 +37,24 @@ For records that are complete, the following info will be returned:
   "support_files" : ["page_image_one_filename", "page_image_two_filename"], 
   "depositor" : "depositor_uuid", 
   "access" : "public_or_private"
+}
 ````
 
-#WIP
-  
+For records that have failed to upload, the following information is returned: 
 ````json
-{ "message" : 
-    { "collection_dids" : ["did_one", "did_two"], 
-      "tei" : "filename_of_tei_file", 
-      "support_files" : ["page_image_one_filename", "page_image_two_filename"],
-      "depositor" : "depositor_uid", 
-      "access" : "public_or_private" 
-    } 
-} 
+{ "status" : "FAILED", 
+  "since" : "ISO8601 UTC time when record upload failed", 
+  "errors_display" : ["list_of_user_friendly_errors, suitable for display on the frontend"], 
+  "errors_system" : ["error messages that should be logged by the system but not displayed"], 
+  "stacktrace" : "A stacktrace for errors that caused upload failure -> never display this to users", 
+}
+````
+
+For records that are in progress, the following information is returned: 
+````json
+{ "status" : "INPROGRESS", 
+  "since" : "ISO8601 UTC time when record update started", 
+}
 ````
 
 Note that this does not currently display any information about the various display_x fields passed in during record creation/update.  Note also that the drupal access of a given record is computed by examining the access levels of all of its collections.
