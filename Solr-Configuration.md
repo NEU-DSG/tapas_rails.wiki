@@ -6,7 +6,7 @@ Check out [https://wiki.apache.org/solr/SolrConfigXml#Update_Handler_Section](ht
 
 For TAPASdev.neu.edu, we have currently set development-core (for rails app) to have a maxDocs of 1 and maxTime of 120000ms (2 seconds). This is to guarantee that each document is committed to disc. Since TAPAS is low traffic at this point in time, it is safe.
 
-`
+```
      <autoCommit>
        <maxDocs>1</maxDocs>
        <maxTime>120000</maxTime>
@@ -28,4 +28,4 @@ For TAPASdev.neu.edu, we have currently set development-core (for rails app) to 
      <autoSoftCommit>
        <maxDocs>1</maxDocs>
        <maxTime>1000</maxTime>
-     </autoSoftCommit>`
+     </autoSoftCommit>```
