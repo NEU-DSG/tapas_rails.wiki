@@ -28,4 +28,4 @@ For TAPASdev.neu.edu, we have currently set development-core (for rails app) to 
      <autoSoftCommit>
        <maxDocs>1</maxDocs>
        <maxTime>1000</maxTime>
-     </autoSoftCommit>```
+     </autoSoftCommit>`
